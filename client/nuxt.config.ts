@@ -20,6 +20,29 @@ export default defineNuxtConfig({
   // Корневая директория исходников (структура Nuxt 4).
   srcDir: 'app/',
 
+  // Мета-теги и PWA-манифест (для «установки на главный экран»).
+  app: {
+    head: {
+      title: 'myLife',
+      meta: [
+        { charset: 'utf-8' },
+        { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
+        { name: 'theme-color', content: '#2e9e5b' },
+        // iOS: открывать в режиме приложения (без адресной строки Safari).
+        { name: 'apple-mobile-web-app-capable', content: 'yes' },
+        { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' },
+        { name: 'apple-mobile-web-app-title', content: 'myLife' },
+        { name: 'mobile-web-app-capable', content: 'yes' },
+      ],
+      link: [
+        { rel: 'manifest', href: '/manifest.webmanifest' },
+        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/icons/favicon-32.png' },
+        { rel: 'icon', href: '/favicon.ico' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/icons/apple-touch-icon.png' },
+      ],
+    },
+  },
+
   modules: ['@pinia/nuxt', '@nuxt/eslint'],
 
   // Автоимпорт из модульной структуры: store и composables живут внутри модулей.

@@ -6,7 +6,7 @@
  * Меню можно разворачивать (с подписями) и сворачивать (только иконки).
  */
 import * as icons from '@ant-design/icons-vue';
-import { navigation } from '~/shared/config/navigation';
+import { navigation, type NavItem } from '~/shared/config/navigation';
 
 const route = useRoute();
 const appStore = useAppStore();
@@ -20,6 +20,22 @@ function resolveIcon(name: string): Component | undefined {
 /** Активен ли пункт меню (учитывает вложенные подпункты). */
 function isActive(to: string): boolean {
   return route.path === to || route.path.startsWith(`${to}/`);
+}
+
+// --- Раскрытие групп меню (аккордеон) ---
+/** Явное состояние раскрытия групп (ключ — путь родителя). */
+const openGroups = ref<Record<string, boolean>>({});
+
+/** Открыта ли группа: явный выбор пользователя, иначе — если мы внутри неё. */
+function isGroupOpen(item: NavItem): boolean {
+  return openGroups.value[item.to] ?? isActive(item.to);
+}
+
+/** Клик по родительскому пункту: раскрыть/свернуть его подменю. */
+function toggleGroup(item: NavItem): void {
+  // Если меню свёрнуто — сначала разворачиваем, чтобы подписи были видны.
+  if (!appStore.sidebarExpanded) appStore.toggleSidebar();
+  openGroups.value[item.to] = !isGroupOpen(item);
 }
 
 /** Выход из системы: сервер гасит сессию, затем возвращаемся на /login. */
@@ -42,14 +58,21 @@ async function handleLogout(): Promise<void> {
         <template v-for="item in navigation" :key="item.to">
           <!-- Пункт с подпунктами (Топы) -->
           <div v-if="item.children" class="sidebar__group">
-            <div
+            <button
+              type="button"
               class="sidebar__link sidebar__link--parent"
               :class="{ 'sidebar__link--active': isActive(item.to) }"
+              @click="toggleGroup(item)"
             >
               <component :is="resolveIcon(item.icon)" class="sidebar__icon" />
               <span v-show="appStore.sidebarExpanded" class="sidebar__label">{{ item.label }}</span>
-            </div>
-            <div v-show="appStore.sidebarExpanded" class="sidebar__subnav">
+              <DownOutlined
+                v-show="appStore.sidebarExpanded"
+                class="sidebar__caret"
+                :class="{ 'sidebar__caret--open': isGroupOpen(item) }"
+              />
+            </button>
+            <div v-show="appStore.sidebarExpanded && isGroupOpen(item)" class="sidebar__subnav">
               <NuxtLink
                 v-for="child in item.children"
                 :key="child.to"
@@ -167,6 +190,25 @@ async function handleLogout(): Promise<void> {
     &--child {
       padding-left: 20px;
       font-size: 13px;
+    }
+
+    &--parent {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      font-family: inherit;
+      text-align: left;
+    }
+  }
+
+  &__caret {
+    margin-left: auto;
+    font-size: 12px;
+    transition: transform $transition-fast;
+
+    &--open {
+      transform: rotate(180deg);
     }
   }
 
