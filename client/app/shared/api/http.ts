@@ -3,7 +3,7 @@
  *
  * Тонкая обёртка над $fetch (ofetch), которая:
  *  - подставляет базовый адрес API из runtimeConfig;
- *  - единообразно прокидывает JSON-заголовки;
+ *  - шлёт cookie сессии (credentials: 'include') для аутентификации;
  *  - превращает ответы об ошибках в понятные исключения.
  *
  * Модули (todo, calendar, ...) строят свои api-файлы поверх этого клиента.
@@ -50,6 +50,8 @@ export async function apiRequest<T>(
       method,
       body: options.body as never,
       query: options.query as Record<string, unknown>,
+      // Важно: без этого браузер не отправит cookie сессии.
+      credentials: 'include',
     });
   } catch (error: unknown) {
     // $fetch бросает FetchError с полем data — телом ответа от сервера.

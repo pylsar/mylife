@@ -10,6 +10,7 @@ import { navigation } from '~/shared/config/navigation';
 
 const route = useRoute();
 const appStore = useAppStore();
+const auth = useAuthStore();
 
 /** Динамически достаём компонент иконки по имени. */
 function resolveIcon(name: string): Component | undefined {
@@ -19,6 +20,12 @@ function resolveIcon(name: string): Component | undefined {
 /** Активен ли пункт меню (учитывает вложенные подпункты). */
 function isActive(to: string): boolean {
   return route.path === to || route.path.startsWith(`${to}/`);
+}
+
+/** Выход из системы: сервер гасит сессию, затем возвращаемся на /login. */
+async function handleLogout(): Promise<void> {
+  await auth.logout();
+  await navigateTo('/login');
 }
 </script>
 
@@ -69,8 +76,15 @@ function isActive(to: string): boolean {
         </template>
       </nav>
 
+      <button class="sidebar__link sidebar__logout" type="button" @click="handleLogout">
+        <LogoutOutlined class="sidebar__icon" />
+        <span v-show="appStore.sidebarExpanded" class="sidebar__label">Выйти</span>
+      </button>
+
       <button class="sidebar__toggle" type="button" @click="appStore.toggleSidebar()">
-        <component :is="appStore.sidebarExpanded ? icons.MenuFoldOutlined : icons.MenuUnfoldOutlined" />
+        <component
+          :is="appStore.sidebarExpanded ? icons.MenuFoldOutlined : icons.MenuUnfoldOutlined"
+        />
       </button>
     </aside>
 
@@ -178,6 +192,15 @@ function isActive(to: string): boolean {
     &:hover {
       background: rgba(255, 255, 255, 0.1);
     }
+  }
+
+  &__logout {
+    margin: 8px;
+    width: auto;
+    border: none;
+    background: transparent;
+    text-align: left;
+    font-size: 14px;
   }
 }
 

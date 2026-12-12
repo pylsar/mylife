@@ -1,13 +1,15 @@
 import { createApp } from './app.js';
-import { config } from './config/env.js';
+import { assertConfig, config } from './config/env.js';
 import { runMigrations } from './db/migrate.js';
 
 /**
  * Точка входа сервера.
  *
- * 1. Применяем миграции (создаём/обновляем схему БД).
- * 2. Поднимаем HTTP-сервер.
+ * 1. Проверяем обязательные переменные окружения (логин/пароль).
+ * 2. Применяем миграции (создаём/обновляем схему БД).
+ * 3. Поднимаем HTTP-сервер.
  */
+assertConfig();
 runMigrations();
 
 const app = createApp();
