@@ -2,6 +2,7 @@ import express, { type Express } from 'express';
 import cors from 'cors';
 import { config } from './config/env.js';
 import { todoRouter } from './modules/todo/todo.routes.js';
+import { calendarRouter } from './modules/calendar/calendar.routes.js';
 import { errorHandler, notFoundHandler } from './shared/error-handler.js';
 
 /**
@@ -24,6 +25,7 @@ export function createApp(): Express {
 
   // Модульные роутеры.
   app.use('/api', todoRouter);
+  app.use('/api', calendarRouter);
 
   // Обработчики ошибок должны идти последними.
   app.use(notFoundHandler);
