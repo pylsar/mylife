@@ -1,0 +1,25 @@
+node_modules/
+
+# Логи
+*.log
+
+# Переменные окружения
+.env
+.env.*
+!.env.example
+
+# Артефакты сборки
+dist/
+.nuxt/
+.output/
+
+# База данных SQLite
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# ОС / редакторы
+.DS_Store
+Thumbs.db

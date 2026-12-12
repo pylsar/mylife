@@ -1,0 +1,51 @@
+// ============================================================
+// Переменные дизайн-системы myLife.
+// Основной цвет — зелёный. Здесь же брейкпоинты для адаптива.
+// ============================================================
+
+// --- Палитра (основной зелёный) ---
+$color-primary: #2e9e5b;
+$color-primary-dark: #1f7a44;
+$color-primary-light: #6fcf97;
+$color-primary-soft: #e8f6ee;
+
+// --- Нейтральные цвета ---
+$color-text: #1f2d27;
+$color-text-secondary: #6b7d75;
+$color-border: #dce7e1;
+$color-bg: #f4f8f6;
+$color-surface: #ffffff;
+
+// --- Статусные цвета ---
+$color-danger: #d9534f;
+$color-warning: #e0a800;
+$color-info: #4a90d9;
+$color-success: $color-primary;
+
+// --- Приоритеты задач ---
+$priority-low: #4a90d9;
+$priority-medium: #e0a800;
+$priority-high: #d9534f;
+
+// --- Размеры ---
+$sidebar-width: 72px;
+$sidebar-width-expanded: 220px;
+$header-height: 64px;
+$radius-sm: 6px;
+$radius-md: 10px;
+$radius-lg: 16px;
+
+// --- Тени ---
+$shadow-sm: 0 1px 2px rgba(31, 45, 39, 0.06);
+$shadow-md: 0 4px 12px rgba(31, 45, 39, 0.08);
+$shadow-lg: 0 12px 32px rgba(31, 45, 39, 0.12);
+
+// --- Брейкпоинты (адаптив) ---
+$bp-mobile: 480px;
+$bp-tablet: 768px;
+$bp-desktop: 1024px;
+$bp-wide: 1440px;
+
+// --- Тайминги ---
+$transition-fast: 0.15s ease;
+$transition-base: 0.25s ease;

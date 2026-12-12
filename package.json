@@ -1,0 +1,15 @@
+{
+  "name": "mylife",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CRM myLife: TODO, календарь, топы",
+  "scripts": {
+    "dev": "concurrently -n server,client -c green,cyan \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "install:all": "npm --prefix server install && npm --prefix client install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

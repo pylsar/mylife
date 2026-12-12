@@ -1,0 +1,35 @@
+// ============================================================
+// Миксины для адаптивной вёрстки.
+// Использование: @include media-down($bp-tablet) { ... }
+// ============================================================
+@use 'variables' as *;
+
+/// Стили для экранов шириной МЕНЬШЕ указанной (mobile-first down).
+@mixin media-down($breakpoint) {
+  @media (max-width: $breakpoint) {
+    @content;
+  }
+}
+
+/// Стили для экранов шириной БОЛЬШЕ указанной (up).
+@mixin media-up($breakpoint) {
+  @media (min-width: ($breakpoint + 1px)) {
+    @content;
+  }
+}
+
+/// Быстрый flex-хелпер.
+@mixin flex($dir: row, $justify: flex-start, $align: center, $gap: 0) {
+  display: flex;
+  flex-direction: $dir;
+  justify-content: $justify;
+  align-items: $align;
+  gap: $gap;
+}
+
+/// Обрезка текста одной строкой.
+@mixin truncate {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
